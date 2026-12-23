@@ -14,6 +14,7 @@
   :root{
     --bg:#ffffff; --soft:#eef3ee; --ink:#1a2620; --muted:#4f6055;
     --green:#355e3b; --green-dark:#24402a; --forest:#14291b; --line:#d7e1d7;
+    --gold:#a87f24; --gold-light:#e3c878;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -104,6 +105,73 @@
   .band p{margin:0;font-size:clamp(20px,3vw,27px);font-weight:500}
   .band .btn{background:var(--forest);color:#fff}
   .band .btn:hover{background:#000}
+
+  /* Coaching vs Advisory */
+  .compare{background:var(--bg)}
+  .compare .sec-head{margin-bottom:44px}
+  .compare .sec-head .rule{background:var(--gold);opacity:1;height:2px;width:72px}
+  .compare-lede{
+    font-family:"Zilla Slab",Georgia,serif;font-size:clamp(21px,3vw,27px);
+    line-height:1.35;color:var(--ink)!important;font-weight:600;text-wrap:balance;
+  }
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+  .compare-card{
+    border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:10px;
+    padding:38px 38px 34px;background:var(--bg);display:flex;flex-direction:column;
+  }
+  .compare-card.advisory-card{background:#1d3a26;border-color:#1d3a26;color:#fff}
+  .compare-card h3{
+    margin:0;font-size:clamp(26px,3.2vw,34px);letter-spacing:.04em;
+    text-transform:uppercase;line-height:1.15;
+  }
+  .compare-tag{
+    margin:8px 0 20px;font-family:"Zilla Slab",Georgia,serif;font-style:italic;
+    font-size:19px;color:var(--green);
+  }
+  .advisory-card .compare-tag{color:var(--gold-light)}
+  .compare-card>p:not(.compare-tag){margin:0 0 28px;color:var(--muted);font-size:16.5px}
+  .advisory-card>p:not(.compare-tag){color:#dfeadd}
+  .compare-card dl{margin:auto 0 0;display:grid;gap:18px}
+  .compare-card dl>div{border-top:1px solid var(--line);padding-top:16px}
+  .advisory-card dl>div{border-top-color:rgba(255,255,255,.25)}
+  .compare-card dt{
+    font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:5px;
+  }
+  .advisory-card dt{color:var(--gold-light)}
+  .compare-card dd{margin:0;font-size:15.5px;color:var(--ink)}
+  .advisory-card dd{color:#fff}
+  @media (prefers-color-scheme: dark){
+    .compare-tag{color:#9fd0a9}
+    .compare-card dt{color:var(--gold-light)}
+  }
+  .compare-helper{
+    margin-top:28px;background:var(--soft);border:1px solid var(--line);
+    border-radius:10px;padding:32px 38px;text-align:center;
+  }
+  .compare-helper h3{margin:0 0 18px;font-size:24px}
+  .helper-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+    max-width:920px;margin-inline:auto;
+  }
+  .helper-grid p{margin:0;font-size:16px;color:var(--muted)}
+  .helper-grid strong{color:var(--ink)}
+  .helper-grid .arrow{color:var(--gold);font-weight:800;padding-inline:2px}
+  .helper-grid a{
+    color:var(--green);font-weight:700;text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .helper-grid a:hover{color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){
+    .helper-grid a{color:#9fd0a9}
+    .helper-grid a:hover{color:#c4e5ca}
+  }
+  @media (max-width:820px){
+    .compare-grid,.helper-grid{grid-template-columns:1fr}
+    .compare-card{padding:30px 26px 28px}
+    .compare-helper{padding:28px 24px}
+    .helper-grid{gap:12px}
+  }
 
   /* How we work */
   section{padding:82px 0}
@@ -302,6 +370,56 @@
       </div>
     </article>
   </div>
+
+  <section class="compare" id="coaching-vs-advisory" aria-labelledby="compare-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="compare-heading">Coaching vs Advisory</h2>
+        <p class="compare-lede">Coaching develops the person. Advisory moves the business.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="compare-grid">
+        <article class="compare-card">
+          <h3>Coaching</h3>
+          <p class="compare-tag">One person, their growth.</p>
+          <p>One-on-one work with an individual leader on confidence, strategic thinking, next-level readiness, and interview preparation.</p>
+          <dl>
+            <div>
+              <dt>Best for</dt>
+              <dd>Executives stepping into bigger roles and leaders in transition.</dd>
+            </div>
+            <div>
+              <dt>Engagement</dt>
+              <dd>Monthly 1:1 sessions, tailored to your goals.</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="compare-card advisory-card">
+          <h3>Advisory</h3>
+          <p class="compare-tag">A company, their business.</p>
+          <p>Guidance for an organization on strategy, stakeholder engagement, energy and infrastructure, communication, and speech writing.</p>
+          <dl>
+            <div>
+              <dt>Best for</dt>
+              <dd>Companies navigating growth, transition, or expanded scope.</dd>
+            </div>
+            <div>
+              <dt>Engagement</dt>
+              <dd>Ongoing partnership, scoped to your organization.</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+      <div class="compare-helper">
+        <h3>Which one do you need?</h3>
+        <div class="helper-grid">
+          <p>Growing yourself as a leader <span class="arrow" aria-hidden="true">&rarr;</span> <strong>Coaching</strong></p>
+          <p>Growing your organization <span class="arrow" aria-hidden="true">&rarr;</span> <strong>Advisory</strong></p>
+          <p>Not sure? <a href="#contact">Start with a conversation</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="band">
     <div class="wrap">
